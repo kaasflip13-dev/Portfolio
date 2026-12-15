@@ -1,1 +1,308 @@
 
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0b1120;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVIGATIE */
+
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111b30;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h2 {
+  color: #55aaff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #55aaff;
+}
+
+/* INTRO */
+
+.hero {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #101c35, #152e50);
+}
+
+.hero h1 {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #55aaff;
+}
+
+.hero p {
+  color: #b7c8df;
+  font-size: 19px;
+  max-width: 550px;
+  line-height: 1.6;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 13px 25px;
+  background: #2685e8;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.button:hover {
+  background: #55aaff;
+  transform: scale(1.05);
+}
+
+/* SECTIES */
+
+section {
+  padding: 75px 10%;
+}
+
+.section-title {
+  font-size: 35px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title span {
+  color: #55aaff;
+}
+
+/* OVER MIJ */
+
+.about {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  color: #bdc9d9;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+/* PROJECTEN */
+
+.projects {
+  background: #101a2d;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+.project {
+  background: #192840;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #293d59;
+  transition: 0.3s;
+}
+
+.project:hover {
+  transform: translateY(-7px);
+  border-color: #55aaff;
+  box-shadow: 0 10px 30px #0005;
+}
+
+.project-number {
+  color: #55aaff;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.project h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.project p {
+  color: #b7c8df;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.project button {
+  margin-top: 20px;
+  padding: 10px 17px;
+  background: #2685e8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.project button:hover {
+  background: #55aaff;
+}
+
+/* PROJECT VENSTER */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(7px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 100;
+  padding: 20px;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #15243b;
+  border: 1px solid #345477;
+  border-radius: 18px;
+  padding: 40px;
+  max-width: 550px;
+  width: 100%;
+
+  position: relative;
+
+  transform: translateY(30px) scale(0.95);
+  transition: 0.3s;
+  box-shadow: 0 20px 70px #0009;
+}
+
+.modal.active .modal-content {
+  transform: translateY(0) scale(1);
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+
+  background: none;
+  border: none;
+  color: #a9bdd5;
+  font-size: 30px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.close:hover {
+  color: white;
+  transform: scale(1.2);
+}
+
+.modal-number {
+  color: #55aaff;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.modal-content h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.modal-line {
+  height: 3px;
+  width: 60px;
+  background: #55aaff;
+  border-radius: 5px;
+  margin-bottom: 25px;
+}
+
+/* PROJECT FOTO */
+
+#modalImage {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #345477;
+}
+
+.modal-content p {
+  color: #bdc9d9;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* AFSLUITING */
+
+.contact {
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #111b30;
+  color: #8da3bd;
+}
+
+/* MOBIEL */
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav a {
+    margin: 0 8px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .modal-content {
+    padding: 30px 24px;
+  }
+}
