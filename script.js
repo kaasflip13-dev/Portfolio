@@ -10,7 +10,7 @@ const projectData = {
   2: {
     title: "Schoon festival",
     description: "Bij dit project stond een schoon en duurzaam festival centraal. We hebben nagedacht over hoe je een festival beter voor het milieu kunt maken.",
-    image: "fotos/festival.jpg"
+    image: "Grootste-festivals-nederland-1024x682.jpg"
   },
 
   3: {
