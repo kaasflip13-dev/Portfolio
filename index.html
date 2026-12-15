@@ -2,201 +2,307 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ivan | O&O Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivan | O&O Portfolio</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    body {
-      background: #0b1120;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+body {
+  background: #0b1120;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-    header {
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #111b30;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
+/* NAVIGATIE */
 
-    header h2 {
-      color: #55aaff;
-    }
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111b30;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 25px;
-      transition: 0.3s;
-    }
+header h2 {
+  color: #55aaff;
+}
 
-    nav a:hover {
-      color: #55aaff;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  transition: 0.3s;
+}
 
-    .hero {
-      min-height: 430px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 80px 20px;
-      background: linear-gradient(135deg, #101c35, #152e50);
-    }
+nav a:hover {
+  color: #55aaff;
+}
 
-    .hero h1 {
-      font-size: 65px;
-      margin-bottom: 15px;
-    }
+/* INTRO */
 
-    .hero h1 span {
-      color: #55aaff;
-    }
+.hero {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #101c35, #152e50);
+}
 
-    .hero p {
-      color: #b7c8df;
-      font-size: 19px;
-      max-width: 550px;
-      line-height: 1.6;
-    }
+.hero h1 {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
 
-    .button {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 13px 25px;
-      background: #2685e8;
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-      transition: 0.3s;
-    }
+.hero h1 span {
+  color: #55aaff;
+}
 
-    .button:hover {
-      background: #55aaff;
-      transform: scale(1.05);
-    }
+.hero p {
+  color: #b7c8df;
+  font-size: 19px;
+  max-width: 550px;
+  line-height: 1.6;
+}
 
-    section {
-      padding: 75px 10%;
-    }
+.button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 13px 25px;
+  background: #2685e8;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
 
-    .section-title {
-      font-size: 35px;
-      text-align: center;
-      margin-bottom: 40px;
-    }
+.button:hover {
+  background: #55aaff;
+  transform: scale(1.05);
+}
 
-    .section-title span {
-      color: #55aaff;
-    }
+/* SECTIES */
 
-    .about {
-      max-width: 750px;
-      margin: auto;
-      text-align: center;
-      color: #bdc9d9;
-      line-height: 1.8;
-      font-size: 17px;
-    }
+section {
+  padding: 75px 10%;
+}
 
-    .projects {
-      background: #101a2d;
-    }
+.section-title {
+  font-size: 35px;
+  text-align: center;
+  margin-bottom: 40px;
+}
 
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 25px;
-    }
+.section-title span {
+  color: #55aaff;
+}
 
-    .project {
-      background: #192840;
-      padding: 25px;
-      border-radius: 12px;
-      border: 1px solid #293d59;
-      transition: 0.3s;
-    }
+/* OVER MIJ */
 
-    .project:hover {
-      transform: translateY(-7px);
-      border-color: #55aaff;
-      box-shadow: 0 10px 30px #0005;
-    }
+.about {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  color: #bdc9d9;
+  line-height: 1.8;
+  font-size: 17px;
+}
 
-    .project-number {
-      color: #55aaff;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
+/* PROJECTEN */
 
-    .project h3 {
-      font-size: 21px;
-      margin-bottom: 12px;
-    }
+.projects {
+  background: #101a2d;
+}
 
-    .project p {
-      color: #b7c8df;
-      line-height: 1.6;
-      font-size: 15px;
-    }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
 
-    .project button {
-      margin-top: 20px;
-      padding: 10px 17px;
-      background: #2685e8;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
+.project {
+  background: #192840;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #293d59;
+  transition: 0.3s;
+}
 
-    .project button:hover {
-      background: #55aaff;
-    }
+.project:hover {
+  transform: translateY(-7px);
+  border-color: #55aaff;
+  box-shadow: 0 10px 30px #0005;
+}
 
-    .contact {
-      text-align: center;
-    }
+.project-number {
+  color: #55aaff;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #111b30;
-      color: #8da3bd;
-    }
+.project h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
 
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 15px;
-      }
+.project p {
+  color: #b7c8df;
+  line-height: 1.6;
+  font-size: 15px;
+}
 
-      nav a {
-        margin: 0 8px;
-      }
+.project button {
+  margin-top: 20px;
+  padding: 10px 17px;
+  background: #2685e8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
 
-      .hero h1 {
-        font-size: 43px;
-      }
-    }
-  </style>
+.project button:hover {
+  background: #55aaff;
+}
+
+/* PROJECT VENSTER */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(7px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 100;
+  padding: 20px;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #15243b;
+  border: 1px solid #345477;
+  border-radius: 18px;
+  padding: 40px;
+  max-width: 550px;
+  width: 100%;
+
+  position: relative;
+
+  transform: translateY(30px) scale(0.95);
+  transition: 0.3s;
+  box-shadow: 0 20px 70px #0009;
+}
+
+.modal.active .modal-content {
+  transform: translateY(0) scale(1);
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+
+  background: none;
+  border: none;
+  color: #a9bdd5;
+  font-size: 30px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.close:hover {
+  color: white;
+  transform: scale(1.2);
+}
+
+.modal-number {
+  color: #55aaff;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.modal-content h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.modal-content p {
+  color: #bdc9d9;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.modal-line {
+  height: 3px;
+  width: 60px;
+  background: #55aaff;
+  border-radius: 5px;
+  margin-bottom: 25px;
+}
+
+/* AFSLUITING */
+
+.contact {
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #111b30;
+  color: #8da3bd;
+}
+
+/* MOBIEL */
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav a {
+    margin: 0 8px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .modal-content {
+    padding: 30px 24px;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -231,7 +337,7 @@
       <br><br>
       Bij Onderzoek & Ontwerpen werk ik aan
       verschillende uitdagingen. Ik bedenk ideeën,
-      ontwerp oplossingen en werk samen aan projecten.
+      ontwerp oplossingen en werk aan projecten.
       <br><br>
       Op deze website kun je zien wat ik heb gemaakt
       en wat ik tijdens mijn projecten heb geleerd.
@@ -247,44 +353,28 @@
     <div class="project">
       <div class="project-number">PROJECT 01</div>
       <h3>Langzame knikkerbaan</h3>
-      <p>
-        Een project waarbij ik een knikkerbaan heb
-        ontworpen die ervoor zorgt dat een knikker
-        zo langzaam mogelijk naar beneden gaat.
-      </p>
+      <p>Een knikkerbaan ontwerpen die een knikker zo langzaam mogelijk naar beneden laat rollen.</p>
       <button onclick="showProject(1)">Meer informatie</button>
     </div>
 
     <div class="project">
       <div class="project-number">PROJECT 02</div>
       <h3>Schoon festival</h3>
-      <p>
-        Een project over het organiseren van een
-        schoon en duurzaam festival met aandacht
-        voor het milieu.
-      </p>
+      <p>Een project over het organiseren van een schoon en duurzaam festival.</p>
       <button onclick="showProject(2)">Meer informatie</button>
     </div>
 
     <div class="project">
       <div class="project-number">PROJECT 03</div>
       <h3>Blauwalgen</h3>
-      <p>
-        Een project voor het Zuiderzeemuseum waarbij
-        we hebben gewerkt aan het probleem van
-        blauwalgen.
-      </p>
+      <p>Een project voor het Zuiderzeemuseum waarbij we hebben gewerkt aan het probleem van blauwalgen.</p>
       <button onclick="showProject(3)">Meer informatie</button>
     </div>
 
     <div class="project">
       <div class="project-number">PROJECT 04</div>
       <h3>Oplaadbare weg</h3>
-      <p>
-        Een project over een innovatieve weg
-        waarmee elektrische auto's mogelijk
-        tijdens het rijden kunnen opladen.
-      </p>
+      <p>Een project over een innovatieve weg waarmee elektrische auto's tijdens het rijden kunnen opladen.</p>
       <button onclick="showProject(4)">Meer informatie</button>
     </div>
 
@@ -300,19 +390,83 @@
   © 2026 Ivan | O&O Portfolio
 </footer>
 
+<!-- PROJECT VENSTER -->
+
+<div class="modal" id="projectModal" onclick="closeOutside(event)">
+  <div class="modal-content">
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div class="modal-number" id="modalNumber">PROJECT 01</div>
+
+    <h2 id="modalTitle">Project titel</h2>
+
+    <div class="modal-line"></div>
+
+    <p id="modalDescription">
+      Project informatie komt hier.
+    </p>
+
+  </div>
+</div>
+
 <script>
-  function showProject(number) {
 
-    const projects = [
-      "Langzame knikkerbaan",
-      "Schoon festival",
-      "Blauwalgen bij het Zuiderzeemuseum",
-      "Oplaadbare weg"
-    ];
+const projectData = {
+  1: {
+    title: "Langzame knikkerbaan",
+    description: "Bij dit project heb ik een knikkerbaan ontworpen. Het doel was om ervoor te zorgen dat de knikker zo langzaam mogelijk naar beneden rolt."
+  },
 
-    alert("Project: " + projects[number - 1] +
-      "\n\nHier kun je later foto's, informatie en je eigen ervaringen toevoegen.");
+  2: {
+    title: "Schoon festival",
+    description: "Bij dit project stond een schoon en duurzaam festival centraal. We hebben nagedacht over hoe je een festival beter voor het milieu kunt maken."
+  },
+
+  3: {
+    title: "Blauwalgen",
+    description: "Voor het Zuiderzeemuseum hebben we gewerkt aan het probleem van blauwalgen. Hierbij hebben we nagedacht over mogelijke oplossingen."
+  },
+
+  4: {
+    title: "Oplaadbare weg",
+    description: "Bij dit project hebben we gewerkt aan het idee van een oplaadbare weg. Het doel is dat elektrische auto's tijdens het rijden kunnen opladen."
   }
+};
+
+function showProject(number) {
+
+  const project = projectData[number];
+
+  document.getElementById("modalNumber").textContent =
+    "PROJECT 0" + number;
+
+  document.getElementById("modalTitle").textContent =
+    project.title;
+
+  document.getElementById("modalDescription").textContent =
+    project.description;
+
+  document.getElementById("projectModal").classList.add("active");
+
+}
+
+function closeModal() {
+  document.getElementById("projectModal").classList.remove("active");
+}
+
+function closeOutside(event) {
+  if (event.target.id === "projectModal") {
+    closeModal();
+  }
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeModal();
+  }
+});
+
 </script>
 
 </body>
