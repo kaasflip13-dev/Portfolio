@@ -8,7 +8,7 @@ const projectData = {
   1: {
     title: "Langzame knikkerbaan",
     description: "Bij dit project heb ik een knikkerbaan ontworpen. Het doel was om ervoor te zorgen dat de knikker zo langzaam mogelijk naar beneden rolt.",
-    image: "fotos/Screenshot%202026-12-04%2011.52.53.png"
+    
   },
 
   2: {
@@ -26,7 +26,7 @@ const projectData = {
   4: {
     title: "Oplaadbare weg",
     description: "Bij dit project hebben we gewerkt aan het idee van een oplaadbare weg. Het doel is dat elektrische auto's tijdens het rijden kunnen opladen.",
-    image: ""
+    image: "fotos/Screenshot%202026-12-04%2011.52.53.png"
   }
 
 };
