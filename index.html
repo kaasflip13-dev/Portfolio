@@ -1,1232 +1,319 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ivan | O&O Portfolio</title>
 
-    <title>Ivan's Portfolio | O&O</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    html {
+      scroll-behavior: smooth;
+    }
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+    body {
+      background: #0b1120;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
 
-    <link rel="stylesheet" href="style.css">
+    header {
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111b30;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h2 {
+      color: #55aaff;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #55aaff;
+    }
+
+    .hero {
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #101c35, #152e50);
+    }
+
+    .hero h1 {
+      font-size: 65px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #55aaff;
+    }
+
+    .hero p {
+      color: #b7c8df;
+      font-size: 19px;
+      max-width: 550px;
+      line-height: 1.6;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 13px 25px;
+      background: #2685e8;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #55aaff;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 75px 10%;
+    }
+
+    .section-title {
+      font-size: 35px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title span {
+      color: #55aaff;
+    }
+
+    .about {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+      color: #bdc9d9;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    .projects {
+      background: #101a2d;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .project {
+      background: #192840;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #293d59;
+      transition: 0.3s;
+    }
+
+    .project:hover {
+      transform: translateY(-7px);
+      border-color: #55aaff;
+      box-shadow: 0 10px 30px #0005;
+    }
+
+    .project-number {
+      color: #55aaff;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .project h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .project p {
+      color: #b7c8df;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .project button {
+      margin-top: 20px;
+      padding: 10px 17px;
+      background: #2685e8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .project button:hover {
+      background: #55aaff;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #111b30;
+      color: #8da3bd;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav a {
+        margin: 0 8px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <!-- =========================================
-         NAVIGATIE
-    ========================================== -->
-
-    <header class="navbar">
-
-        <div class="nav-inner">
-
-            <a href="#home" class="logo">
-                <span class="logo-mark">I</span>
-
-                <span>
-                    Ivan's
-                    <small>Portfolio</small>
-                </span>
-            </a>
-
-            <button
-                class="menu-button"
-                id="menuButton"
-                aria-label="Menu"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-            <nav id="navMenu">
-
-                <a href="#home" class="nav-link active">
-                    Home
-                </a>
-
-                <a href="#projecten" class="nav-link">
-                    Projecten
-                </a>
-
-                <a href="#leren" class="nav-link">
-                    Wat ik leer
-                </a>
-
-                <a href="#over-mij" class="nav-link">
-                    Over mij
-                </a>
-
-            </nav>
-
-        </div>
-
-    </header>
-
-
-    <!-- =========================================
-         HERO
-    ========================================== -->
-
-    <main>
-
-        <section class="hero" id="home">
-
-            <div class="hero-background-shape shape-one"></div>
-            <div class="hero-background-shape shape-two"></div>
-
-            <div class="hero-left">
-
-                <div class="welcome-pill">
-                    <span class="online-dot"></span>
-                    Mijn O&O portfolio
-                </div>
-
-                <h1>
-                    Hoi! Ik ben
-                    <span>Ivan.</span>
-                </h1>
-
-                <div class="hero-line"></div>
-
-                <p class="hero-description">
-                    Welkom op mijn portfolio voor
-                    <strong>Onderzoeken & Ontwerpen.</strong>
-                    Hier laat ik zien welke projecten ik heb
-                    gemaakt en wat ik tijdens O&O heb geleerd.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a
-                        href="#projecten"
-                        class="button button-primary"
-                    >
-                        Bekijk mijn projecten
-                        <span>→</span>
-                    </a>
-
-                    <a
-                        href="#over-mij"
-                        class="button button-light"
-                    >
-                        Meer over mij
-                    </a>
-
-                </div>
-
-                <div class="hero-stats">
-
-                    <div class="stat">
-                        <strong>4+</strong>
-                        <span>projecten</span>
-                    </div>
-
-                    <div class="stat-divider"></div>
-
-                    <div class="stat">
-                        <strong>O&O</strong>
-                        <span>Technasium</span>
-                    </div>
-
-                    <div class="stat-divider"></div>
-
-                    <div class="stat">
-                        <strong>∞</strong>
-                        <span>ideeën</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- HERO ILLUSTRATIE -->
-
-            <div class="hero-visual">
-
-                <div class="visual-glow"></div>
-
-                <div class="floating-card card-top">
-                    <span>💡</span>
-                    <div>
-                        <strong>Idee</strong>
-                        <small>Nieuw concept</small>
-                    </div>
-                </div>
-
-                <div class="floating-card card-bottom">
-                    <span>🔧</span>
-                    <div>
-                        <strong>Maken</strong>
-                        <small>Prototype</small>
-                    </div>
-                </div>
-
-
-                <div class="design-board">
-
-                    <div class="board-header">
-
-                        <div class="board-dots">
-                            <i></i>
-                            <i></i>
-                            <i></i>
-                        </div>
-
-                        <span>
-                            O&O PROJECT
-                        </span>
-
-                    </div>
-
-
-                    <div class="board-content">
-
-                        <div class="board-title">
-                            ONDERZOEK
-                            <span>&</span>
-                            ONTWERP
-                        </div>
-
-                        <div class="blueprint">
-
-                            <div class="blueprint-circle">
-                                <div class="blueprint-inner">
-                                    💡
-                                </div>
-                            </div>
-
-                            <div class="blueprint-line line-a"></div>
-                            <div class="blueprint-line line-b"></div>
-                            <div class="blueprint-line line-c"></div>
-
-                            <div class="blueprint-dot dot-a"></div>
-                            <div class="blueprint-dot dot-b"></div>
-                            <div class="blueprint-dot dot-c"></div>
-
-                        </div>
-
-
-                        <div class="board-tags">
-
-                            <span>ONDERZOEK</span>
-                            <span>IDEA</span>
-                            <span>MAKEN</span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             PROJECTEN
-        ========================================== -->
-
-        <section class="projects-section" id="projecten">
-
-            <div class="section-container">
-
-                <div class="section-top">
-
-                    <div>
-
-                        <div class="section-kicker">
-                            <span></span>
-                            MIJN WERK
-                        </div>
-
-                        <h2>
-                            Projecten waar ik
-                            <span>trots op ben.</span>
-                        </h2>
-
-                    </div>
-
-                    <p>
-                        Hier staan projecten waar ik tijdens O&O
-                        aan heb gewerkt. Klik op een project voor
-                        meer informatie.
-                    </p>
-
-                </div>
-
-
-                <div class="projects-grid">
-
-
-                    <!-- PROJECT 1 -->
-
-                    <article class="project-card">
-
-                        <div class="project-art art-dog">
-
-                            <div class="art-grid"></div>
-
-                            <div class="number-badge">
-                                01
-                            </div>
-
-                            <div class="art-title">
-                                TINKERCAD
-                            </div>
-
-                            <div class="dog-model">
-
-                                <div class="dog-tail"></div>
-
-                                <div class="dog-body">
-                                    <div class="dog-leg dog-leg-1"></div>
-                                    <div class="dog-leg dog-leg-2"></div>
-                                </div>
-
-                                <div class="dog-head">
-
-                                    <div class="dog-ear ear-left"></div>
-                                    <div class="dog-ear ear-right"></div>
-
-                                    <div class="dog-face">
-
-                                        <span class="dog-eye eye-left"></span>
-                                        <span class="dog-eye eye-right"></span>
-
-                                        <span class="dog-muzzle">
-                                            <i></i>
-                                        </span>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="art-floor"></div>
-
-                            <div class="floating-shape cube-one"></div>
-                            <div class="floating-shape cube-two"></div>
-
-                        </div>
-
-
-                        <div class="project-info">
-
-                            <div class="project-topline">
-
-                                <span class="project-tag blue">
-                                    3D ONTWERP
-                                </span>
-
-                                <span class="project-arrow">
-                                    ↗
-                                </span>
-
-                            </div>
-
-                            <h3>
-                                Kleine hond
-                                <span>🐶</span>
-                            </h3>
-
-                            <p>
-                                Een klein 3D-ontwerp dat ik heb
-                                gemaakt in Tinkercad.
-                            </p>
-
-                            <button
-                                class="project-link"
-                                data-project="0"
-                            >
-                                Bekijk project
-                                <span>→</span>
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- PROJECT 2 -->
-
-                    <article class="project-card">
-
-                        <div class="project-art art-spray">
-
-                            <div class="art-grid"></div>
-
-                            <div class="number-badge">
-                                02
-                            </div>
-
-                            <div class="art-title">
-                                PLAY & SPRAY
-                            </div>
-
-                            <div class="target">
-
-                                <div class="target-ring ring-one"></div>
-                                <div class="target-ring ring-two"></div>
-                                <div class="target-ring ring-three"></div>
-
-                                <div class="target-center"></div>
-
-                            </div>
-
-                            <div class="spray-gun">
-
-                                <div class="gun-top"></div>
-                                <div class="gun-body"></div>
-                                <div class="gun-handle"></div>
-                                <div class="gun-nozzle"></div>
-
-                            </div>
-
-                            <span class="drop drop-one">💧</span>
-                            <span class="drop drop-two">💦</span>
-                            <span class="drop drop-three">💧</span>
-
-                        </div>
-
-
-                        <div class="project-info">
-
-                            <div class="project-topline">
-
-                                <span class="project-tag orange">
-                                    VAKKANJERS
-                                </span>
-
-                                <span class="project-arrow">
-                                    ↗
-                                </span>
-
-                            </div>
-
-                            <h3>
-                                Play and Spray
-                                <span>🎯</span>
-                            </h3>
-
-                            <p>
-                                Een project waarbij we een idee
-                                hebben bedacht, onderzocht en
-                                uitgewerkt.
-                            </p>
-
-                            <button
-                                class="project-link"
-                                data-project="1"
-                            >
-                                Bekijk project
-                                <span>→</span>
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- PROJECT 3 -->
-
-                    <article class="project-card">
-
-                        <div class="project-art art-canteen">
-
-                            <div class="art-grid"></div>
-
-                            <div class="number-badge">
-                                03
-                            </div>
-
-                            <div class="art-title">
-                                KANTINE
-                            </div>
-
-
-                            <div class="ceiling-light">
-                                <span></span>
-                            </div>
-
-                            <div class="canteen-plant">
-                                🌿
-                            </div>
-
-                            <div class="table-top"></div>
-
-                            <div class="table-leg leg-left"></div>
-                            <div class="table-leg leg-right"></div>
-
-                            <div class="chair chair-left">
-                                <div></div>
-                            </div>
-
-                            <div class="chair chair-right">
-                                <div></div>
-                            </div>
-
-                            <div class="cup">
-                                ☕
-                            </div>
-
-                        </div>
-
-
-                        <div class="project-info">
-
-                            <div class="project-topline">
-
-                                <span class="project-tag green">
-                                    O&O PROJECT
-                                </span>
-
-                                <span class="project-arrow">
-                                    ↗
-                                </span>
-
-                            </div>
-
-                            <h3>
-                                Kantine inrichting
-                                <span>🪑</span>
-                            </h3>
-
-                            <p>
-                                Onderzoek en ontwerpen voor een
-                                nieuwe inrichting van de kantine.
-                            </p>
-
-                            <button
-                                class="project-link"
-                                data-project="2"
-                            >
-                                Bekijk project
-                                <span>→</span>
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- PROJECT 4 -->
-
-                    <article class="project-card">
-
-                        <div class="project-art art-water">
-
-                            <div class="art-grid"></div>
-
-                            <div class="number-badge">
-                                04
-                            </div>
-
-                            <div class="art-title">
-                                WATERPROJECT
-                            </div>
-
-
-                            <div class="water-surface">
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                            </div>
-
-
-                            <div class="water-machine">
-
-                                <div class="machine-top"></div>
-
-                                <div class="machine-body">
-
-                                    <div class="machine-screen">
-                                        <span>H₂O</span>
-                                    </div>
-
-                                    <div class="machine-light"></div>
-
-                                    <div class="machine-button"></div>
-
-                                </div>
-
-                                <div class="machine-pipe"></div>
-
-                            </div>
-
-
-                            <div class="water-bubble bubble-one">
-                                ●
-                            </div>
-
-                            <div class="water-bubble bubble-two">
-                                ●
-                            </div>
-
-                            <div class="water-bubble bubble-three">
-                                ●
-                            </div>
-
-                        </div>
-
-
-                        <div class="project-info">
-
-                            <div class="project-topline">
-
-                                <span class="project-tag purple">
-                                    ZUIDERZEEMUSEUM
-                                </span>
-
-                                <span class="project-arrow">
-                                    ↗
-                                </span>
-
-                            </div>
-
-                            <h3>
-                                Waterproject
-                                <span>💧</span>
-                            </h3>
-
-                            <p>
-                                Een project over het verwijderen
-                                van blauwalg uit water.
-                            </p>
-
-                            <button
-                                class="project-link"
-                                data-project="3"
-                            >
-                                Bekijk project
-                                <span>→</span>
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- BINNENKORT -->
-
-                    <article class="project-card coming-project">
-
-                        <div class="project-art art-coming">
-
-                            <div class="number-badge">
-                                05
-                            </div>
-
-                            <div class="coming-circle">
-                                <span>?</span>
-                            </div>
-
-                            <div class="coming-star star-one">
-                                ✦
-                            </div>
-
-                            <div class="coming-star star-two">
-                                ✦
-                            </div>
-
-                            <div class="coming-star star-three">
-                                ✦
-                            </div>
-
-                            <div class="art-title">
-                                BINNENKORT
-                            </div>
-
-                        </div>
-
-
-                        <div class="project-info">
-
-                            <div class="project-topline">
-
-                                <span class="project-tag gray">
-                                    NIEUW
-                                </span>
-
-                            </div>
-
-                            <h3>
-                                Nieuw project
-                                <span>👀</span>
-                            </h3>
-
-                            <p>
-                                Hier komt binnenkort een nieuw
-                                project te staan.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             WAT IK LEER
-        ========================================== -->
-
-        <section class="learning-section" id="leren">
-
-            <div class="section-container">
-
-                <div class="section-top">
-
-                    <div>
-
-                        <div class="section-kicker">
-                            <span></span>
-                            MIJN ONTWIKKELING
-                        </div>
-
-                        <h2>
-                            Wat ik leer bij
-                            <span>O&O.</span>
-                        </h2>
-
-                    </div>
-
-                    <p>
-                        O&O gaat niet alleen over een eindproduct.
-                        Ik leer ook hoe ik een probleem aanpak.
-                    </p>
-
-                </div>
-
-
-                <div class="learning-grid">
-
-
-                    <div class="learning-card">
-
-                        <div class="learning-icon icon-blue">
-                            🔎
-                        </div>
-
-                        <div class="learning-number">
-                            01
-                        </div>
-
-                        <h3>
-                            Onderzoeken
-                        </h3>
-
-                        <p>
-                            Ik leer vragen stellen, informatie
-                            verzamelen en verschillende oplossingen
-                            met elkaar vergelijken.
-                        </p>
-
-                    </div>
-
-
-                    <div class="learning-card">
-
-                        <div class="learning-icon icon-orange">
-                            💡
-                        </div>
-
-                        <div class="learning-number">
-                            02
-                        </div>
-
-                        <h3>
-                            Ontwerpen
-                        </h3>
-
-                        <p>
-                            Ik leer ideeën bedenken en deze stap
-                            voor stap omzetten in een ontwerp.
-                        </p>
-
-                    </div>
-
-
-                    <div class="learning-card">
-
-                        <div class="learning-icon icon-green">
-                            🤝
-                        </div>
-
-                        <div class="learning-number">
-                            03
-                        </div>
-
-                        <h3>
-                            Samenwerken
-                        </h3>
-
-                        <p>
-                            Ik leer overleggen, taken verdelen en
-                            samen naar een goede oplossing werken.
-                        </p>
-
-                    </div>
-
-
-                    <div class="learning-card">
-
-                        <div class="learning-icon icon-purple">
-                            🎤
-                        </div>
-
-                        <div class="learning-number">
-                            04
-                        </div>
-
-                        <h3>
-                            Presenteren
-                        </h3>
-
-                        <p>
-                            Ik leer mijn ideeën en resultaten
-                            duidelijk uit te leggen aan anderen.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="process">
-
-                    <div class="process-title">
-                        <span>Mijn manier van werken</span>
-                    </div>
-
-                    <div class="process-steps">
-
-                        <div class="process-step">
-                            <div>1</div>
-                            <span>Onderzoeken</span>
-                        </div>
-
-                        <div class="process-arrow">
-                            →
-                        </div>
-
-                        <div class="process-step">
-                            <div>2</div>
-                            <span>Idee bedenken</span>
-                        </div>
-
-                        <div class="process-arrow">
-                            →
-                        </div>
-
-                        <div class="process-step">
-                            <div>3</div>
-                            <span>Ontwerpen</span>
-                        </div>
-
-                        <div class="process-arrow">
-                            →
-                        </div>
-
-                        <div class="process-step">
-                            <div>4</div>
-                            <span>Maken</span>
-                        </div>
-
-                        <div class="process-arrow">
-                            →
-                        </div>
-
-                        <div class="process-step">
-                            <div>5</div>
-                            <span>Verbeteren</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             OVER MIJ
-        ========================================== -->
-
-        <section class="about-section" id="over-mij">
-
-            <div class="section-container">
-
-                <div class="about-card">
-
-                    <div class="about-decoration decoration-one"></div>
-                    <div class="about-decoration decoration-two"></div>
-
-                    <div class="about-avatar">
-
-                        <div class="avatar-hair"></div>
-
-                        <div class="avatar-face">
-                            <span class="avatar-eye left"></span>
-                            <span class="avatar-eye right"></span>
-                            <span class="avatar-smile"></span>
-                        </div>
-
-                        <div class="avatar-shirt">
-                            O&O
-                        </div>
-
-                    </div>
-
-
-                    <div class="about-content">
-
-                        <div class="section-kicker">
-                            <span></span>
-                            OVER MIJ
-                        </div>
-
-                        <h2>
-                            Dit ben ik!
-                        </h2>
-
-                        <p>
-                            Ik ben Ivan en dit is mijn portfolio voor
-                            Onderzoeken & Ontwerpen. Op deze website
-                            laat ik zien wat ik heb gemaakt, welke
-                            projecten ik heb gedaan en wat ik daarvan
-                            heb geleerd.
-                        </p>
-
-                        <p>
-                            Ik vind het leuk om nieuwe dingen uit te
-                            proberen, ideeën te bedenken en zelf
-                            oplossingen te maken.
-                        </p>
-
-                        <div class="about-pills">
-
-                            <span>🧠 Nieuwsgierig</span>
-                            <span>🔨 Maken</span>
-                            <span>💡 Ideeën</span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             AFSLUITING
-        ========================================== -->
-
-        <section class="final-section">
-
-            <div class="final-background-circle circle-one"></div>
-            <div class="final-background-circle circle-two"></div>
-
-            <div class="final-content">
-
-                <div class="final-icon">
-                    🚀
-                </div>
-
-                <div class="section-kicker light">
-                    VOLGEND PROJECT
-                </div>
-
-                <h2>
-                    Op naar het volgende project!
-                </h2>
-
-                <p>
-                    Bedankt voor het bekijken van mijn portfolio.
-                </p>
-
-                <a
-                    href="#home"
-                    class="button button-white"
-                >
-                    Terug naar boven
-                    <span>↑</span>
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =========================================
-         FOOTER
-    ========================================== -->
-
-    <footer>
-
-        <div class="footer-inner">
-
-            <div class="footer-brand">
-
-                <div class="footer-logo">
-                    I
-                </div>
-
-                <div>
-                    <strong>Ivan's Portfolio</strong>
-                    <span>O&O • Technasium</span>
-                </div>
-
-            </div>
-
-            <div class="footer-right">
-                <span>
-                    Gemaakt door Ivan
-                </span>
-
-                <span id="year"></span>
-            </div>
-
-        </div>
-
-    </footer>
-
-
-    <!-- =========================================
-         MODAL 1
-    ========================================== -->
-
-    <div class="modal" id="modal0">
-
-        <div class="modal-box">
-
-            <button class="close-modal">
-                ×
-            </button>
-
-            <div class="modal-big-icon blue-modal">
-                🐶
-            </div>
-
-            <div class="section-kicker">
-                <span></span>
-                TINKERCAD
-            </div>
-
-            <h2>
-                Kleine hond
-            </h2>
-
-            <p>
-                Voor dit project heb ik een kleine hond ontworpen
-                in Tinkercad. Hierbij heb ik geoefend met het
-                combineren van verschillende vormen en het maken
-                van een 3D-model.
-            </p>
-
-            <a
-                href="https://www.tinkercad.com/things/jAqi5KYZl9v-school-project"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="button button-primary"
-            >
-                Open Tinkercad
-                <span>↗</span>
-            </a>
-
-        </div>
-
+<header>
+  <h2>IVAN.</h2>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">Over mij</a>
+    <a href="#projects">Projecten</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Hallo, ik ben <span>Ivan.</span></h1>
+  <p>
+    Welkom op mijn O&O-portfolio.
+    Hier laat ik mijn projecten, ideeën en
+    ontwikkelingen zien.
+  </p>
+  <a href="#projects" class="button">Bekijk mijn projecten</a>
+</div>
+
+<section id="about">
+  <h2 class="section-title">Over <span>mij</span></h2>
+
+  <div class="about">
+    <p>
+      Hallo! Ik ben Ivan, ik ben 13 jaar en dit is
+      mijn persoonlijke O&O-portfolio.
+      <br><br>
+      Bij Onderzoek & Ontwerpen werk ik aan
+      verschillende uitdagingen. Ik bedenk ideeën,
+      ontwerp oplossingen en werk samen aan projecten.
+      <br><br>
+      Op deze website kun je zien wat ik heb gemaakt
+      en wat ik tijdens mijn projecten heb geleerd.
+    </p>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <h2 class="section-title">Mijn <span>projecten</span></h2>
+
+  <div class="project-grid">
+
+    <div class="project">
+      <div class="project-number">PROJECT 01</div>
+      <h3>Langzame knikkerbaan</h3>
+      <p>
+        Een project waarbij ik een knikkerbaan heb
+        ontworpen die ervoor zorgt dat een knikker
+        zo langzaam mogelijk naar beneden gaat.
+      </p>
+      <button onclick="showProject(1)">Meer informatie</button>
     </div>
 
-
-    <!-- =========================================
-         MODAL 2
-    ========================================== -->
-
-    <div class="modal" id="modal1">
-
-        <div class="modal-box">
-
-            <button class="close-modal">
-                ×
-            </button>
-
-            <div class="modal-big-icon orange-modal">
-                🎯
-            </div>
-
-            <div class="section-kicker">
-                <span></span>
-                VAKKANJERS
-            </div>
-
-            <h2>
-                Play and Spray
-            </h2>
-
-            <p>
-                Bij Play and Spray hebben we nagedacht over een
-                idee waarbij spelen en water samenkomen. We hebben
-                het probleem onderzocht en daarna gewerkt aan een
-                oplossing.
-            </p>
-
-            <div class="modal-info-box">
-                <strong>Wat heb ik gedaan?</strong>
-
-                <span>
-                    💡 Ideeën bedenken
-                </span>
-
-                <span>
-                    🔎 Onderzoek doen
-                </span>
-
-                <span>
-                    🛠️ Een oplossing ontwerpen
-                </span>
-            </div>
-
-        </div>
-
+    <div class="project">
+      <div class="project-number">PROJECT 02</div>
+      <h3>Schoon festival</h3>
+      <p>
+        Een project over het organiseren van een
+        schoon en duurzaam festival met aandacht
+        voor het milieu.
+      </p>
+      <button onclick="showProject(2)">Meer informatie</button>
     </div>
 
-
-    <!-- =========================================
-         MODAL 3
-    ========================================== -->
-
-    <div class="modal" id="modal2">
-
-        <div class="modal-box">
-
-            <button class="close-modal">
-                ×
-            </button>
-
-            <div class="modal-big-icon green-modal">
-                🪑
-            </div>
-
-            <div class="section-kicker">
-                <span></span>
-                O&O PROJECT
-            </div>
-
-            <h2>
-                Kantine inrichting
-            </h2>
-
-            <p>
-                Voor dit project hebben we gekeken naar de
-                inrichting van een kantine. We hebben onderzoek
-                gedaan, eisen opgesteld en ideeën uitgewerkt.
-            </p>
-
-            <div class="pdf-grid">
-
-                <a href="pdf/aqaulectra/Onderzoek.pdf" target="_blank">
-                    📄 Onderzoek
-                </a>
-
-                <a href="pdf/aqaulectra/eisen%20(1).pdf" target="_blank">
-                    📋 Eisen
-                </a>
-
-                <a href="pdf/aqaulectra/moodboard.pdf" target="_blank">
-                    🎨 Moodboard
-                </a>
-
-                <a href="pdf/aqaulectra/O%26O%20Project%20Hub.pdf" target="_blank">
-                    📘 Project Hub
-                </a>
-
-                <a href="pdf/aqaulectra/logboek%20O%26O.pdf" target="_blank">
-                    📓 Logboek
-                </a>
-
-            </div>
-
-        </div>
-
+    <div class="project">
+      <div class="project-number">PROJECT 03</div>
+      <h3>Blauwalgen</h3>
+      <p>
+        Een project voor het Zuiderzeemuseum waarbij
+        we hebben gewerkt aan het probleem van
+        blauwalgen.
+      </p>
+      <button onclick="showProject(3)">Meer informatie</button>
     </div>
 
-
-    <!-- =========================================
-         MODAL 4
-    ========================================== -->
-
-    <div class="modal" id="modal3">
-
-        <div class="modal-box">
-
-            <button class="close-modal">
-                ×
-            </button>
-
-            <div class="modal-big-icon purple-modal">
-                💧
-            </div>
-
-            <div class="section-kicker">
-                <span></span>
-                ZUIDERZEEMUSEUM
-            </div>
-
-            <h2>
-                Waterproject
-            </h2>
-
-            <p>
-                Bij dit project hebben we onderzocht hoe we
-                blauwalg uit water kunnen verwijderen. We hebben
-                nagedacht over een machine die het water behandelt
-                met behulp van waterstofperoxide.
-            </p>
-
-            <div class="modal-info-box">
-                <strong>Het idee</strong>
-
-                <span>
-                    💧 Water behandelen
-                </span>
-
-                <span>
-                    🔬 Onderzoeken
-                </span>
-
-                <span>
-                    ⚙️ Een machine bedenken
-                </span>
-            </div>
-
-        </div>
-
+    <div class="project">
+      <div class="project-number">PROJECT 04</div>
+      <h3>Oplaadbare weg</h3>
+      <p>
+        Een project over een innovatieve weg
+        waarmee elektrische auto's mogelijk
+        tijdens het rijden kunnen opladen.
+      </p>
+      <button onclick="showProject(4)">Meer informatie</button>
     </div>
 
+  </div>
+</section>
 
-    <script src="app.js"></script>
+<section class="contact">
+  <h2 class="section-title">Bedankt voor het <span>bekijken!</span></h2>
+  <p>Dit was mijn O&O-portfolio.</p>
+</section>
+
+<footer>
+  © 2026 Ivan | O&O Portfolio
+</footer>
+
+<script>
+  function showProject(number) {
+
+    const projects = [
+      "Langzame knikkerbaan",
+      "Schoon festival",
+      "Blauwalgen bij het Zuiderzeemuseum",
+      "Oplaadbare weg"
+    ];
+
+    alert("Project: " + projects[number - 1] +
+      "\n\nHier kun je later foto's, informatie en je eigen ervaringen toevoegen.");
+  }
+</script>
 
 </body>
 </html>
