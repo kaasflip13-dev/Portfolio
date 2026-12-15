@@ -1,163 +1,113 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Ivan | O&O Portfolio</title>
-
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-  <h2>IVAN.</h2>
+  <header class="navbar">
+    <div class="logo">IVAN<span>.</span></div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">Over mij</a>
+      <a href="#projects">Projecten</a>
+    </nav>
+  </header>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">Over mij</a>
-    <a href="#projects">Projecten</a>
-  </nav>
-</header>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">MIJN O&O PORTFOLIO</p>
+      <h1>Hallo, ik ben <span>Ivan.</span></h1>
+      <p>Welkom op mijn portfolio. Hier laat ik zien aan welke projecten ik heb gewerkt en wat ik heb geleerd.</p>
+      <a class="main-button" href="#projects">Bekijk mijn projecten</a>
+    </div>
+    <div class="hero-decoration">O&O</div>
+  </section>
 
-<!-- INTRO -->
-
-<div class="hero" id="home">
-  <h1>Hallo, ik ben <span>Ivan.</span></h1>
-
-  <p>
-    Welkom op mijn O&O-portfolio.
-    Hier laat ik mijn projecten, ideeën en
-    ontwikkelingen zien.
-  </p>
-
-  <a href="#projects" class="button">Bekijk mijn projecten</a>
-</div>
-
-<!-- OVER MIJ -->
-
-<section id="about">
-  <h2 class="section-title">Over <span>mij</span></h2>
-
-  <div class="about">
+  <section class="about section" id="about">
+    <p class="eyebrow">OVER MIJ</p>
+    <h2>Wie ben ik?</h2>
     <p>
-      Hallo! Ik ben Ivan, ik ben 13 jaar en dit is
-      mijn persoonlijke O&O-portfolio.
-      <br><br>
-
-      Bij Onderzoek & Ontwerpen werk ik aan
-      verschillende uitdagingen. Ik bedenk ideeën,
-      ontwerp oplossingen en werk aan projecten.
-      <br><br>
-
-      Op deze website kun je zien wat ik heb gemaakt
-      en wat ik tijdens mijn projecten heb geleerd.
+      Ik ben Ivan. Op deze website kun je mijn O&O-projecten bekijken.
+      Bij deze projecten onderzoek, ontwerp en maak ik oplossingen voor verschillende opdrachten.
     </p>
-  </div>
-</section>
+  </section>
 
-<!-- PROJECTEN -->
+  <section class="projects section" id="projects">
+    <p class="eyebrow">MIJN WERK</p>
+    <h2>Mijn projecten</h2>
+    <p class="section-intro">Bekijk hieronder de projecten waaraan ik heb gewerkt.</p>
 
-<section class="projects" id="projects">
+    <div class="project-grid">
 
-  <h2 class="section-title">Mijn <span>projecten</span></h2>
+      <article class="project-card">
+        <div class="project-number">01</div>
+        <div class="project-icon">🎱</div>
+        <p class="project-tag">O&O PROJECT</p>
+        <h3>Langzame knikkerbaan</h3>
+        <p>Een knikkerbaan ontwerpen waarbij de knikker zo langzaam mogelijk naar beneden rolt.</p>
+        <button onclick="showProject(1)">Bekijk project <span>→</span></button>
+      </article>
 
-  <div class="project-grid">
+      <article class="project-card">
+        <div class="project-number">02</div>
+        <div class="project-icon">🌱</div>
+        <p class="project-tag">O&O PROJECT</p>
+        <h3>Schoon festival</h3>
+        <p>Onderzoeken hoe een festival schoner en duurzamer kan worden gemaakt.</p>
+        <button onclick="showProject(2)">Bekijk project <span>→</span></button>
+      </article>
 
-    <div class="project">
-      <div class="project-number">PROJECT 01</div>
-      <h3>Langzame knikkerbaan</h3>
+      <article class="project-card">
+        <div class="project-number">03</div>
+        <div class="project-icon">💧</div>
+        <p class="project-tag">O&O PROJECT</p>
+        <h3>Blauwalgen</h3>
+        <p>Werken aan mogelijke oplossingen voor het probleem van blauwalgen bij het Zuiderzeemuseum.</p>
+        <button onclick="showProject(3)">Bekijk project <span>→</span></button>
+      </article>
 
-      <p>
-        Een knikkerbaan ontwerpen die een knikker
-        zo langzaam mogelijk naar beneden laat rollen.
-      </p>
+      <article class="project-card">
+        <div class="project-number">04</div>
+        <div class="project-icon">⚡</div>
+        <p class="project-tag">O&O PROJECT</p>
+        <h3>Oplaadbare weg</h3>
+        <p>Een idee onderzoeken waarbij elektrische auto's tijdens het rijden kunnen opladen.</p>
+        <button onclick="showProject(4)">Bekijk project <span>→</span></button>
+      </article>
 
-      <button onclick="showProject(1)">Meer informatie</button>
+      <article class="project-card">
+        <div class="project-number">05</div>
+        <div class="project-icon">🪑</div>
+        <p class="project-tag">O&O PROJECT</p>
+        <h3>Kantine inrichting</h3>
+        <p>Onderzoek en ontwerpen voor een nieuwe inrichting van de kantine van Aqualectra Heerhugowaard.</p>
+        <button onclick="showProject(5)">Bekijk project <span>→</span></button>
+      </article>
+
     </div>
+  </section>
 
-    <div class="project">
-      <div class="project-number">PROJECT 02</div>
-      <h3>Schoon festival</h3>
+  <footer>
+    <p>© 2026 Ivan | O&O Portfolio</p>
+  </footer>
 
-      <p>
-        Een project over het organiseren van een
-        schoon en duurzaam festival.
-      </p>
-
-      <button onclick="showProject(2)">Meer informatie</button>
+  <!-- Projectvenster -->
+  <div class="modal" id="projectModal" onclick="closeOutside(event)">
+    <div class="modal-content">
+      <button class="close" onclick="closeModal()">×</button>
+      <div class="modal-number" id="modalNumber">PROJECT 01</div>
+      <h2 id="modalTitle">Project titel</h2>
+      <div class="modal-line"></div>
+      <img id="modalImage" src="" alt="Foto van het project">
+      <p id="modalDescription">Project informatie komt hier.</p>
     </div>
-
-    <div class="project">
-      <div class="project-number">PROJECT 03</div>
-      <h3>Blauwalgen</h3>
-
-      <p>
-        Een project voor het Zuiderzeemuseum waarbij
-        we hebben gewerkt aan het probleem van blauwalgen.
-      </p>
-
-      <button onclick="showProject(3)">Meer informatie</button>
-    </div>
-
-    <div class="project">
-      <div class="project-number">PROJECT 04</div>
-      <h3>Oplaadbare weg</h3>
-
-      <p>
-        Een project over een innovatieve weg waarmee
-        elektrische auto's tijdens het rijden kunnen opladen.
-      </p>
-
-      <button onclick="showProject(4)">Meer informatie</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- BEDANKT -->
-
-<section class="contact">
-  <h2 class="section-title">
-    Bedankt voor het <span>bekijken!</span>
-  </h2>
-
-  <p>Dit was mijn O&O-portfolio.</p>
-</section>
-
-<footer>
-  © 2026 Ivan | O&O Portfolio
-</footer>
-
-<!-- PROJECT VENSTER -->
-
-<div class="modal" id="projectModal" onclick="closeOutside(event)">
-
-  <div class="modal-content">
-
-    <button class="close" onclick="closeModal()">×</button>
-
-    <div class="modal-number" id="modalNumber">
-      PROJECT 01
-    </div>
-
-    <h2 id="modalTitle">Project titel</h2>
-
-    <div class="modal-line"></div>
-
-    <img id="modalImage" src="" alt="Foto van het project">
-
-    <p id="modalDescription">
-      Project informatie komt hier.
-    </p>
-
   </div>
 
-</div>
-
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
