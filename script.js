@@ -1,7 +1,6 @@
 
 // ===================================
 // IVAN - O&O PORTFOLIO
-// PROJECT GEGEVENS
 // ===================================
 
 const projectData = {
@@ -9,7 +8,7 @@ const projectData = {
   1: {
     title: "Langzame knikkerbaan",
     description: "Bij dit project heb ik een knikkerbaan ontworpen. Het doel was om ervoor te zorgen dat de knikker zo langzaam mogelijk naar beneden rolt.",
-    image: "fotos/knikkerbaan.jpg"
+    image: "fotos/Screenshot%202026-12-04%2011.52.53.png"
   },
 
   2: {
@@ -21,13 +20,13 @@ const projectData = {
   3: {
     title: "Blauwalgen",
     description: "Voor het Zuiderzeemuseum hebben we gewerkt aan het probleem van blauwalgen. Hierbij hebben we nagedacht over mogelijke oplossingen.",
-    image: "fotos/blauwalgen.jpg"
+    image: "fotos/images.jpg"
   },
 
   4: {
     title: "Oplaadbare weg",
     description: "Bij dit project hebben we gewerkt aan het idee van een oplaadbare weg. Het doel is dat elektrische auto's tijdens het rijden kunnen opladen.",
-    image: "fotos/oplaadbare-weg.jpg"
+    image: ""
   }
 
 };
@@ -41,52 +40,41 @@ function showProject(number) {
 
   const project = projectData[number];
 
-  if (!project) {
-    return;
-  }
+  if (!project) return;
 
   const modal = document.getElementById("projectModal");
-  const modalNumber = document.getElementById("modalNumber");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalDescription = document.getElementById("modalDescription");
   const modalImage = document.getElementById("modalImage");
 
-  // Projectinformatie instellen
+  document.getElementById("modalNumber").textContent =
+    "PROJECT 0" + number;
 
-  modalNumber.textContent = "PROJECT 0" + number;
+  document.getElementById("modalTitle").textContent =
+    project.title;
 
-  modalTitle.textContent = project.title;
+  document.getElementById("modalDescription").textContent =
+    project.description;
 
-  modalDescription.textContent = project.description;
+  // FOTO INSTELLEN
 
-  // Oude afbeelding resetten
+  modalImage.onerror = function() {
+    this.style.display = "none";
+  };
 
-  modalImage.style.display = "block";
-  modalImage.src = project.image;
-  modalImage.alt = "Foto van " + project.title;
+  if (project.image) {
+    modalImage.style.display = "block";
+    modalImage.src = project.image;
+  } else {
+    modalImage.removeAttribute("src");
+    modalImage.style.display = "none";
+  }
 
-  // Venster openen
+  // VENSTER OPENEN
 
   modal.classList.add("active");
-
-  // Achtergrond scroll blokkeren
 
   document.body.style.overflow = "hidden";
 
 }
-
-
-// ===================================
-// FOTO NIET GEVONDEN
-// ===================================
-
-document.getElementById("modalImage").addEventListener("error", function() {
-
-  this.style.display = "none";
-
-  console.log("Projectfoto niet gevonden: " + this.src);
-
-});
 
 
 // ===================================
@@ -95,9 +83,8 @@ document.getElementById("modalImage").addEventListener("error", function() {
 
 function closeModal() {
 
-  const modal = document.getElementById("projectModal");
-
-  modal.classList.remove("active");
+  document.getElementById("projectModal")
+    .classList.remove("active");
 
   document.body.style.overflow = "";
 
@@ -105,7 +92,7 @@ function closeModal() {
 
 
 // ===================================
-// SLUITEN ALS JE BUITEN KLIKT
+// BUITEN HET VENSTER KLIKKEN
 // ===================================
 
 function closeOutside(event) {
@@ -118,7 +105,7 @@ function closeOutside(event) {
 
 
 // ===================================
-// SLUITEN MET ESCAPE
+// ESCAPE TOETS
 // ===================================
 
 document.addEventListener("keydown", function(event) {
